@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VA Project – Kate Aura Resin Store | Francisca Nsofor</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --ink: #1A1612;
+    --warm: #C4956A;
+    --warm-light: #E8D5C0;
+    --muted: #7A6F66;
+    --accent: #2D5016;
+    --white: #FFFFFF;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--warm-light);
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+  .nav-back {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--warm);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 6px;
+    transition: gap 0.2s;
+  }
+  .nav-back:hover { gap: 10px; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+  .hero-left {
+    padding: 80px 48px 80px 64px;
+    display: flex; flex-direction: column; justify-content: center;
+    border-right: 1px solid var(--warm-light);
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 32px;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 24px; height: 2px;
+    background: var(--accent);
+  }
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--warm);
+  }
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 440px;
+    line-height: 1.75;
+    margin-bottom: 48px;
+  }
+  .hero-stats {
+    display: flex; gap: 40px;
+  }
+  .stat-item { display: flex; flex-direction: column; gap: 4px; }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    color: var(--ink);
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .hero-right {
+    background: var(--ink);
+    padding: 80px 64px 80px 48px;
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(196,149,106,0.25) 0%, transparent 70%);
+  }
+  .overview-label {
+    font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--warm);
+    margin-bottom: 32px;
+  }
+  .overview-list { list-style: none; display: flex; flex-direction: column; gap: 20px; }
+  .overview-item {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .overview-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .overview-key {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    padding-top: 2px;
+  }
+  .overview-val {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.5;
+  }
+  .tag-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    padding: 4px 12px;
+    border: 1px solid rgba(196,149,106,0.4);
+    border-radius: 20px;
+    font-size: 0.78rem;
+    color: var(--warm);
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 100px 64px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .section-header {
+    display: flex; align-items: baseline; gap: 20px;
+    margin-bottom: 60px;
+  }
+  .section-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 4rem;
+    color: var(--warm-light);
+    line-height: 1;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.2rem;
+    color: var(--ink);
+  }
+
+  /* TASKS SECTION */
+  .tasks-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--warm-light);
+    border: 2px solid var(--warm-light);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .task-card {
+    background: var(--white);
+    padding: 36px 32px;
+    transition: background 0.25s;
+  }
+  .task-card:hover { background: #FDFAF6; }
+  .task-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    background: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+  }
+  .task-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    margin-bottom: 10px;
+    color: var(--ink);
+  }
+  .task-desc {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* PROCESS */
+  .process-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid var(--warm-light);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .step {
+    display: grid;
+    grid-template-columns: 80px 1fr 200px;
+    align-items: center;
+    padding: 28px 36px;
+    border-bottom: 1px solid var(--warm-light);
+    background: var(--white);
+    transition: background 0.2s;
+  }
+  .step:last-child { border-bottom: none; }
+  .step:hover { background: #FDFAF6; }
+  .step-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    color: var(--warm-light);
+  }
+  .step-content h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .step-content p {
+    font-size: 0.87rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .step-badge {
+    justify-self: end;
+    padding: 6px 16px;
+    background: var(--cream);
+    border: 1px solid var(--warm-light);
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--warm);
+    letter-spacing: 0.04em;
+  }
+
+  /* RESULTS */
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .result-card {
+    border: 1px solid var(--warm-light);
+    border-radius: 16px;
+    padding: 40px;
+    background: var(--white);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .result-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(196,149,106,0.12);
+  }
+  .result-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--warm), var(--accent));
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .result-card:hover::after { opacity: 1; }
+  .result-big {
+    font-family: 'DM Serif Display', serif;
+    font-size: 3.5rem;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .result-big span { color: var(--warm); }
+  .result-label {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .result-sub {
+    font-size: 0.87rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* TOOLS */
+  .tools-row {
+    display: flex; flex-wrap: wrap; gap: 12px;
+  }
+  .tool-chip {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 20px;
+    border: 1px solid var(--warm-light);
+    border-radius: 10px;
+    background: var(--white);
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ink);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .tool-chip:hover {
+    border-color: var(--warm);
+    background: #FDF8F3;
+  }
+  .tool-icon { font-size: 1.1rem; }
+
+  /* TESTIMONIAL */
+  .testimonial-block {
+    background: var(--ink);
+    border-radius: 20px;
+    padding: 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  .testimonial-block::before {
+    content: '"';
+    position: absolute;
+    top: -20px; left: 40px;
+    font-family: 'DM Serif Display', serif;
+    font-size: 16rem;
+    color: rgba(196,149,106,0.15);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .testimonial-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.3rem, 2vw, 1.7rem);
+    color: var(--white);
+    line-height: 1.55;
+    max-width: 700px;
+    margin-bottom: 32px;
+    position: relative;
+  }
+  .testimonial-author {
+    display: flex; align-items: center; gap: 16px;
+  }
+  .author-avatar {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: var(--warm);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    color: var(--white);
+  }
+  .author-info { display: flex; flex-direction: column; gap: 2px; }
+  .author-name {
+    font-size: 0.95rem; font-weight: 600;
+    color: var(--white);
+  }
+  .author-role {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.04em;
+  }
+
+  /* CTA */
+  .cta-section {
+    text-align: center;
+    padding: 100px 64px;
+    border-top: 1px solid var(--warm-light);
+  }
+  .cta-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.5rem;
+    margin-bottom: 16px;
+  }
+  .cta-sub {
+    color: var(--muted);
+    margin-bottom: 40px;
+    font-size: 1rem;
+  }
+  .cta-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 16px 36px;
+    background: var(--ink);
+    color: var(--white);
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .cta-btn:hover {
+    background: var(--warm);
+    transform: translateY(-2px);
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 32px 64px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    border-top: 1px solid var(--warm-light);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-left > * {
+    animation: fadeSlideIn 0.7s ease forwards;
+  }
+  .hero-tag { animation-delay: 0.1s; }
+  .hero-title { animation-delay: 0.25s; }
+  .hero-desc { animation-delay: 0.4s; }
+  .hero-stats { animation-delay: 0.55s; }
+  .hero-right > * { animation: fadeSlideIn 0.7s ease 0.3s forwards; opacity: 0; }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 60px 24px; border-right: none; border-bottom: 1px solid var(--warm-light); }
+    .hero-right { padding: 48px 24px; }
+    section { padding: 64px 24px; }
+    .tasks-grid { grid-template-columns: 1fr; }
+    .step { grid-template-columns: 60px 1fr; }
+    .step-badge { display: none; }
+    .results-grid { grid-template-columns: 1fr; }
+    .testimonial-block { padding: 40px 28px; }
+    .cta-section { padding: 64px 24px; }
+    footer { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="https://francacece.github.io/francisca.github.io/" class="nav-logo">Francisca Nsofor</a>
+  <a href="https://francacece.github.io/francisca.github.io/" class="nav-back">← Back to Portfolio</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <span class="hero-tag">Case Study · Kate Aura Resin Store</span>
+    <h1 class="hero-title">Supporting a <em>Resin Brand</em> Behind the Scenes</h1>
+    <p class="hero-desc">I provided comprehensive virtual assistant support to Kate Aura — a handcrafted resin accessories store selling earrings, rings, kitchen utensils, bookmarks, phone pouches, and custom combos — managing customer inquiries, organizing product data, and keeping daily operations running smoothly so the founder could focus on creating.</p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">3</span>
+        <span class="stat-label">Months</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">200+</span>
+        <span class="stat-label">Tickets Resolved</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">40%</span>
+        <span class="stat-label">Faster Response</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <p class="overview-label">Project Overview</p>
+    <ul class="overview-list">
+      <li class="overview-item">
+        <span class="overview-key">Client</span>
+        <span class="overview-val">Kate Aura — Handcrafted Resin Accessories Store</span>
+      </li>
+      <li class="overview-item">
+        <span class="overview-key">Role</span>
+        <span class="overview-val">Virtual Assistant</span>
+      </li>
+      <li class="overview-item">
+        <span class="overview-key">Duration</span>
+        <span class="overview-val">3 Months (Part-Time, Remote)</span>
+      </li>
+      <li class="overview-item">
+        <span class="overview-key">Services</span>
+        <div>
+          <div class="tag-list">
+            <span class="tag">Email Management</span>
+            <span class="tag">Customer Support</span>
+            <span class="tag">Data Entry</span>
+            <span class="tag">Research</span>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!-- TASKS -->
+<section id="tasks">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">What I Did</h2>
+  </div>
+  <div class="tasks-grid">
+    <div class="task-card">
+      <div class="task-icon">📧</div>
+      <h3 class="task-name">Inbox & Email Management</h3>
+      <p class="task-desc">Sorted, labelled, and responded to daily customer emails. Created email templates for common inquiries like shipping delays, returns, and order status — reducing response time significantly.</p>
+    </div>
+    <div class="task-card">
+      <div class="task-icon">🎧</div>
+      <h3 class="task-name">Customer Support</h3>
+      <p class="task-desc">Handled customer questions and complaints via email and live chat. Escalated complex issues, tracked resolutions, and ensured every customer received a timely, professional response.</p>
+    </div>
+    <div class="task-card">
+      <div class="task-icon">📋</div>
+      <h3 class="task-name">Data Entry & Organization</h3>
+      <p class="task-desc">Updated and maintained product listings for resin items including earrings, rings, kitchen utensils, bookmarks, and phone pouches. Kept inventory spreadsheets and order logs accurate across the store backend and Google Sheets tracking files.</p>
+    </div>
+    <div class="task-card">
+      <div class="task-icon">🔍</div>
+      <h3 class="task-name">Supplier & Market Research</h3>
+      <p class="task-desc">Researched competitor pricing, trending resin products, and potential new resin suppliers. Compiled findings into organized reports for the Kate Aura founder to review and act on.</p>
+    </div>
+    <div class="task-card">
+      <div class="task-icon">📅</div>
+      <h3 class="task-name">Calendar & Scheduling</h3>
+      <p class="task-desc">Managed the founder's calendar, scheduled supplier calls, and set reminders for important deadlines like custom order timelines, product launches, and promotional sale dates.</p>
+    </div>
+    <div class="task-card">
+      <div class="task-icon">📊</div>
+      <h3 class="task-name">Weekly Reports</h3>
+      <p class="task-desc">Prepared brief weekly summary reports covering customer support volume, common inquiries about custom orders, and data updates — helping the Kate Aura founder stay informed without being in the weeds.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">How I Worked</h2>
+  </div>
+  <div class="process-steps">
+    <div class="step">
+      <span class="step-num">01</span>
+      <div class="step-content">
+        <h4>Onboarding & Setup</h4>
+        <p>Reviewed existing workflows, access credentials, and pain points. Created a shared task tracker in Notion to stay aligned with the client.</p>
+      </div>
+      <span class="step-badge">Week 1</span>
+    </div>
+    <div class="step">
+      <span class="step-num">02</span>
+      <div class="step-content">
+        <h4>Inbox Audit & Templates</h4>
+        <p>Audited 3 months of email history, identified the top 10 recurring inquiry types, and built ready-to-use response templates.</p>
+      </div>
+      <span class="step-badge">Week 2</span>
+    </div>
+    <div class="step">
+      <span class="step-num">03</span>
+      <div class="step-content">
+        <h4>Daily Operations Support</h4>
+        <p>Took over daily email responses, updated spreadsheets, monitored customer tickets, and flagged urgent issues for the owner.</p>
+      </div>
+      <span class="step-badge">Ongoing</span>
+    </div>
+    <div class="step">
+      <span class="step-num">04</span>
+      <div class="step-content">
+        <h4>Research & Reporting</h4>
+        <p>Delivered bi-weekly research briefs and compiled weekly performance summaries to keep decision-making fast and informed.</p>
+      </div>
+      <span class="step-badge">Bi-Weekly</span>
+    </div>
+    <div class="step">
+      <span class="step-num">05</span>
+      <div class="step-content">
+        <h4>Review & Handover</h4>
+        <p>At project close, documented all processes, templates, and systems in a clear handover guide for seamless continuity.</p>
+      </div>
+      <span class="step-badge">Final Week</span>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Results & Impact</h2>
+  </div>
+  <div class="results-grid">
+    <div class="result-card">
+      <div class="result-big">40<span>%</span></div>
+      <div class="result-label">Faster Email Response Time</div>
+      <p class="result-sub">Average customer response time dropped from 48 hours to under 28 hours through organized inbox management and ready-made templates.</p>
+    </div>
+    <div class="result-card">
+      <div class="result-big">200<span>+</span></div>
+      <div class="result-label">Customer Tickets Resolved</div>
+      <p class="result-sub">Handled over 200 customer inquiries across the project duration with zero escalation complaints from the client.</p>
+    </div>
+    <div class="result-card">
+      <div class="result-big">8<span>hrs</span></div>
+      <div class="result-label">Saved Per Week for the Owner</div>
+      <p class="result-sub">By taking over inbox, scheduling, and data entry tasks, the Kate Aura founder reclaimed roughly 8 hours weekly to focus on crafting resin products and growing the brand.</p>
+    </div>
+    <div class="result-card">
+      <div class="result-big">3<span>×</span></div>
+      <div class="result-label">More Organized Data Systems</div>
+      <p class="result-sub">Cleaned up and restructured product and order spreadsheets for Kate Aura's full catalogue — earrings, rings, kitchen utensils, bookmarks, phone pouches, and combos — reducing data entry errors significantly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Tools Used</h2>
+  </div>
+  <div class="tools-row">
+    <div class="tool-chip"><span class="tool-icon">📧</span> Gmail</div>
+    <div class="tool-chip"><span class="tool-icon">📊</span> Google Sheets</div>
+    <div class="tool-chip"><span class="tool-icon">📅</span> Google Calendar</div>
+    <div class="tool-chip"><span class="tool-icon">📝</span> Notion</div>
+    <div class="tool-chip"><span class="tool-icon">💬</span> Slack</div>
+    <div class="tool-chip"><span class="tool-icon">🛒</span> Shopify</div>
+    <div class="tool-chip"><span class="tool-icon">📁</span> Google Drive</div>
+    <div class="tool-chip"><span class="tool-icon">🎯</span> Trello</div>
+    <div class="tool-chip"><span class="tool-icon">🔍</span> Google Docs</div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section id="testimonial">
+  <div class="testimonial-block">
+    <p class="testimonial-text">Francisca was incredibly reliable and professional. She took ownership of our customer emails and operations from day one — I never had to worry about the inbox again. She's detail-oriented, fast to respond, and genuinely cares about doing a good job. I would hire her again without hesitation.</p>
+    <div class="testimonial-author">
+      <div class="author-avatar">A</div>
+      <div class="author-info">
+        <span class="author-name">Amaka O.</span>
+        <span class="author-role">Founder · Kate Aura Resin Store</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2 class="cta-title">Need a VA who gets things done?</h2>
+  <p class="cta-sub">I'm available for new projects. Let's work together.</p>
+  <a href="https://francacece.github.io/francisca.github.io/#contact" class="cta-btn">Hire Me →</a>
+</div>
+
+<footer>
+  © 2025 Francisca Nsofor · Virtual Assistant · Lagos, Nigeria
+</footer>
+
+<script>
+  // Scroll reveal
+  const sections = document.querySelectorAll('section');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
